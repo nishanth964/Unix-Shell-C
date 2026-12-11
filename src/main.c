@@ -2,22 +2,26 @@
 #include <string.h>
 
 int main(int argc, char *argv[]) {
+    // Flush after every printf
+    setbuf(stdout, NULL);
 
-  //Flush after every printf
-  setbuf(stdout, NULL);
+    for (;;) {
+        printf("$ ");
 
-  printf("$ ");
+        // Captures the user's command in the "command" variable
+        char input[100];
+        fgets(input, 100, stdin);
 
-  //Captures the user's command in the "command" variable
-  char input[100];
-  fgets(input, 100, stdin);
+        // Remove the trailing newline
+        input[strlen(input) - 1] = '\0';
 
-  // Remove the trailing newline
-  input[strlen(input) - 1] = '\0';
-  
-  printf("%s: command not found\n", input);
+        // builtin exit command 
+        if (strcmp(input, "exit") == 0 ) {
+            break;
+        }
 
-  return 0;
+        printf("%s: command not found\n", input);
+    }
 
+    return 0;
 }
-
