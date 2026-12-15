@@ -5,6 +5,7 @@
 #include <unistd.h>
 // header files
 #include "builtins.h"
+#include "external_executor.h"
 
 // All the builtin commands available for this shell
 // important - Add builtin command name's to this array if they are being added
@@ -49,38 +50,14 @@ void run_builtin(char **args) {
             return;
         }
 
-        // gets a path and makes a copy
-        char *path = getenv("PATH");
-        if (path == NULL) {
-            printf("%s: PATH environment variable is not set\n", args[1]);
-            return;
+        // Search PATH using find_path() from external_executor.c
+        char *full_path = find_path(args[1]);
+        if (full_path != NULL) {
+            printf("%s is %s\n", args[1], full_path);
+            free(full_path); 
+        } else {
+            printf("%s: not found\n", args[1]);
         }
-
-        // a writable copy of PATH
-        char *path_copy = strdup(path);
-        // check for successful allocation
-        if (path_copy == NULL) {
-            perror("strdup");
-            return;
-        }
-
-        // Loop while the directory token is not NULL
-        for (char *dir = strtok(path_copy, ":"); dir != NULL;
-             dir = strtok(NULL, ":")) {
-
-            char full_path[1024];
-            snprintf(full_path, sizeof(full_path), "%s/%s", dir, args[1]);
-            // if access is given 
-            if (access(full_path, X_OK) == 0) {
-                printf("%s is %s\n", args[1], full_path);
-                free(path_copy);
-                return;
-            }
-        }
-        // free the memory - strdup internally allocates memory
-        free(path_copy);
-
-        printf("%s: not found\n", args[1]);
         return;
     }
 }
