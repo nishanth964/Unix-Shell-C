@@ -56,7 +56,7 @@ void run_builtin(char **args) {
             printf("%s is %s\n", args[1], full_path);
             free(full_path); 
         } else {
-            printf("%s: not found\n", args[1]);
+            printf("%s: command not found\n", args[1]);
         }
         return;
     }

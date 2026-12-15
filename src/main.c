@@ -2,11 +2,16 @@
 #include <string.h>
 // header files
 #include "builtins.h"
+#include "external_executor.h"
 
 #define INPUT_SIZE 1024
 #define MAX_ARGS 64
 
 int main(int argc, char *argv[]) {
+    // Silence unused parameter warnings
+    (void)argc;
+    (void)argv;
+
     // Flush after every printf
     setbuf(stdout, NULL);
 
@@ -42,7 +47,7 @@ int main(int argc, char *argv[]) {
         if (is_builtin(args[0])) {
             run_builtin(args);
         } else {
-            printf("%s: command not found\n", args[0]);
+            run_external(args);
         }
     }
 

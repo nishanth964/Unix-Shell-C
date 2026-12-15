@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
 #include <unistd.h>
 // header files
 #include "external_executor.h"
 
 char *find_path(const char *command) {
-    if (command == NULL) return NULL;
+    if (command == NULL)
+        return NULL;
 
     // gets a path and makes a copy
     char *path = getenv("PATH");
@@ -37,4 +39,40 @@ char *find_path(const char *command) {
     // free the memory - strdup internally allocates memory
     free(path_copy);
     return NULL;
+}
+
+void run_external(char **args) {
+
+    // Search PATH for the executable
+    char *full_path = find_path(args[0]);
+    if (full_path == NULL) {
+        printf("%s: command not found\n", args[0]);
+        return;
+    }
+
+    // child process
+    pid_t pid = fork();
+
+    //if forking is unseccessful
+    if (pid < 0) {
+        perror("fork");
+
+        free(full_path);
+        return;
+
+    // if forking is successfull
+    } else if (pid == 0) {
+        execv(full_path, args);
+
+        // execv only returns if an error occurred
+        perror("execv");
+        free(full_path);
+        exit(1);
+
+    } else {
+        // Parent process: wait for the child to finish before showing '$ ' again
+        int status;
+        waitpid(pid, &status, 0);
+        free(full_path);
+    }
 }
