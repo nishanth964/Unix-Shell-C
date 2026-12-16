@@ -7,9 +7,11 @@
 #include "builtins.h"
 #include "external_executor.h"
 
+#define INPUT_SIZE 1024
+
 // All the builtin commands available for this shell
 // important - Add builtin command name's to this array if they are being added
-static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type", NULL};
+static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type", "pwd", NULL};
 
 // check for the builtin from the BUILTINS_COMMANDS array
 bool is_builtin(const char *command) {
@@ -59,5 +61,19 @@ void run_builtin(char **args) {
             printf("%s: command not found\n", args[1]);
         }
         return;
+    }
+
+    //pwd - prints working directory
+    else if (strcmp(args[0], "pwd") == 0) {
+        //store current directory path is current_path and check using result
+        char current_path[INPUT_SIZE];
+
+        char *result = getcwd(current_path, sizeof(current_path));
+
+        if (result != NULL) {
+            printf("%s\n", current_path);
+        } else {
+            perror("pwd");
+        }
     }
 }
