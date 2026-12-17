@@ -8,7 +8,7 @@
 
 // searches through all directories listed in ystem's PATH environment variable
 // to locate an executable file matching 'command'
-//reutrns null if failed or string for the path
+// reutrns null if failed or string for the path
 char *find_path(const char *command) {
     if (command == NULL)
         return NULL;
