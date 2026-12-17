@@ -11,7 +11,7 @@
 
 // All the builtin commands available for this shell
 // important - Add builtin command name's to this array if they are being added
-static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type", "pwd", NULL};
+static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type", "pwd", "cd", NULL};
 
 // check for the builtin from the BUILTINS_COMMANDS array
 bool is_builtin(const char *command) {
@@ -75,5 +75,20 @@ void run_builtin(char **args) {
         } else {
             perror("pwd");
         }
+        return;
     }
+
+    else if (strcmp(args[0], "cd") == 0) {
+        //if there are no arguments after cd
+        if (args[1] == NULL) {
+            printf("cd: missing argument\n");
+            return;
+        }
+
+        if (chdir(args[1]) != 0) {
+            printf("cd: %s: No such file or directory\n", args[1]);
+        }
+        return;
+    }
+
 }

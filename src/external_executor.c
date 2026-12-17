@@ -6,6 +6,9 @@
 // header files
 #include "external_executor.h"
 
+// searches through all directories listed in ystem's PATH environment variable
+// to locate an executable file matching 'command'
+//reutrns null if failed or string for the path
 char *find_path(const char *command) {
     if (command == NULL)
         return NULL;
@@ -53,14 +56,14 @@ void run_external(char **args) {
     // child process
     pid_t pid = fork();
 
-    //if forking is unseccessful
+    // if forking is unseccessful
     if (pid < 0) {
         perror("fork");
 
         free(full_path);
         return;
 
-    // if forking is successfull
+        // if forking is successfull
     } else if (pid == 0) {
         execv(full_path, args);
 
@@ -70,7 +73,8 @@ void run_external(char **args) {
         exit(1);
 
     } else {
-        // Parent process: wait for the child to finish before showing '$ ' again
+        // Parent process: wait for the child to finish before showing '$ '
+        // again
         int status;
         waitpid(pid, &status, 0);
         free(full_path);
