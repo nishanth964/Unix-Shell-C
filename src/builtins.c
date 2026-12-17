@@ -11,7 +11,8 @@
 
 // All the builtin commands available for this shell
 // important - Add builtin command name's to this array if they are being added
-static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type", "pwd", NULL};
+static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type",
+                                         "pwd",  "cd",   NULL};
 
 // check for the builtin from the BUILTINS_COMMANDS array
 bool is_builtin(const char *command) {
@@ -56,16 +57,16 @@ void run_builtin(char **args) {
         char *full_path = find_path(args[1]);
         if (full_path != NULL) {
             printf("%s is %s\n", args[1], full_path);
-            free(full_path); 
+            free(full_path);
         } else {
             printf("%s: command not found\n", args[1]);
         }
         return;
     }
 
-    //pwd - prints working directory
+    // pwd - prints working directory
     else if (strcmp(args[0], "pwd") == 0) {
-        //store current directory path is current_path and check using result
+        // store current directory path is current_path and check using result
         char current_path[INPUT_SIZE];
 
         char *result = getcwd(current_path, sizeof(current_path));
@@ -75,5 +76,32 @@ void run_builtin(char **args) {
         } else {
             perror("pwd");
         }
+        return;
+    }
+
+    // cd - handels directory navigation
+    else if (strcmp(args[0], "cd") == 0) {
+        // NULL if no  arguments are passed aftert cd
+        if (args[1] == NULL) {
+            printf("cd: missing argument\n");
+            return;
+        }
+
+        char *path = args[1];
+
+        // Handels if user want to navigate to home dir
+        if (strcmp(path, "~") == 0) {
+            path = getenv("HOME");
+            if (path == NULL) {
+                printf("cd: HOME not set\n");
+                return;
+            }
+        }
+
+        // Handels absolute and relative paths
+        if (chdir(path) != 0) {
+            printf("cd: %s: No such file or directory\n", args[1]);
+        }
+        return;
     }
 }
