@@ -8,23 +8,23 @@
 #define MAX_ARGS 64
 
 int main(int argc, char *argv[]) {
-    // Silence unused parameter warnings
+    // Silence unused parameter warnings when no args are give
     (void)argc;
     (void)argv;
 
     // Flush after every printf
     setbuf(stdout, NULL);
 
+    // infinite shell loop - until exit or EOF
     for (;;) {
         printf("$ ");
 
         // Captures the user's command in the "input" variable
         char command[INPUT_SIZE];
-        // breaks on EOF
         if (fgets(command, INPUT_SIZE, stdin) == NULL)
             break;
 
-        // Remove the trailing newline
+        // Remove trailing newline
         command[strcspn(command, "\n")] = '\0';
 
         // Split 'command' into words ('args')
@@ -39,11 +39,12 @@ int main(int argc, char *argv[]) {
 
         args[i] = NULL;
 
-        // If the user just pressed Enter on an empty line, skip
+        // skip empty lines and reprompt
         if (args[0] == NULL)
             continue;
 
-        // run command appropriate response
+        // is builtin checks for the shell builtin - return bool
+        // run builtin runs the appropriate response 
         if (is_builtin(args[0])) {
             run_builtin(args);
         } else {
