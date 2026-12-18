@@ -43,8 +43,8 @@ int main(int argc, char *argv[]) {
         if (args[0] == NULL)
             continue;
 
-        // is builtin checks for the shell builtin - return bool
-        // run builtin runs the appropriate response 
+        // is_builtin checks for the shell builtin - return bool
+        // run_builtin runs the appropriate response 
         if (is_builtin(args[0])) {
             run_builtin(args);
         } else {

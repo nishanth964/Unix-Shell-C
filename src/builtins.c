@@ -14,7 +14,7 @@
 static const char *BUILTIN_COMMANDS[] = {"exit", "echo", "type",
                                          "pwd",  "cd",   NULL};
 
-// check for the builtin from the BUILTINS_COMMANDS array
+// checks for the builtin from the BUILTINS_COMMANDS array - returns bool
 bool is_builtin(const char *command) {
     for (int i = 0; BUILTIN_COMMANDS[i] != NULL; i++) {
         if (strcmp(BUILTIN_COMMANDS[i], command) == 0) {
@@ -27,12 +27,11 @@ bool is_builtin(const char *command) {
 // Run the matching command if it is a builtin
 void run_builtin(char **args) {
 
-    // exit command - programm terminates with success code 0
     if (strcmp(args[0], "exit") == 0) {
         exit(0);
     }
 
-    // echo command - prints args excluding echo
+    // echo command
     else if (strcmp(args[0], "echo") == 0) {
         for (int i = 1; args[i] != NULL; i++) {
             printf("%s ", args[i]);
@@ -41,7 +40,7 @@ void run_builtin(char **args) {
         return;
     }
 
-    // type command - pritns path and tells if the command is builtin or not
+    // type command
     else if (strcmp(args[0], "type") == 0) {
         if (args[1] == NULL) {
             printf("type: missing argument\n");
@@ -53,7 +52,8 @@ void run_builtin(char **args) {
             return;
         }
 
-        // Search PATH using find_path() from external_executor.c
+        // checks for the system builtin paths
+        // (which are not available in the current shell) and returns PATH
         char *full_path = find_path(args[1]);
         if (full_path != NULL) {
             printf("%s is %s\n", args[1], full_path);
@@ -64,9 +64,9 @@ void run_builtin(char **args) {
         return;
     }
 
-    // pwd - prints working directory
+    // pwd command
     else if (strcmp(args[0], "pwd") == 0) {
-        // store current directory path is current_path and check using result
+
         char current_path[INPUT_SIZE];
 
         char *result = getcwd(current_path, sizeof(current_path));
@@ -79,9 +79,9 @@ void run_builtin(char **args) {
         return;
     }
 
-    // cd - handels directory navigation
+    // cd command
     else if (strcmp(args[0], "cd") == 0) {
-        // NULL if no  arguments are passed aftert cd
+    
         if (args[1] == NULL) {
             printf("cd: missing argument\n");
             return;
