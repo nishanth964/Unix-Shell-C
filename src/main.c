@@ -27,24 +27,14 @@ int main(int argc, char *argv[]) {
         // Remove trailing newline
         command[strcspn(command, "\n")] = '\0';
 
-        // Split 'command' into words ('args')
-        char *args[MAX_ARGS];
-        int i = 0;
-
-        char *word = strtok(command, " \t");
-        while (word != NULL && i < MAX_ARGS - 1) {
-            args[i++] = word;
-            word = strtok(NULL, " \t");
-        }
-
-        args[i] = NULL;
+        // parser logic goes here
 
         // skip empty lines and reprompt
         if (args[0] == NULL)
             continue;
 
         // is_builtin checks for the shell builtin - return bool
-        // run_builtin runs the appropriate response 
+        // run_builtin runs the appropriate response
         if (is_builtin(args[0])) {
             run_builtin(args);
         } else {
