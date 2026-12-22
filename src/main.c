@@ -27,7 +27,43 @@ int main(int argc, char *argv[]) {
         // Remove trailing newline
         command[strcspn(command, "\n")] = '\0';
 
-        // parser logic goes here
+        // single-quote parser -->> i have little idea of how this parser works
+        // copied this parser code to use as a blackbox
+        char *args[MAX_ARGS];
+        int argc_count = 0;
+        int in_quotes = 0;
+        char *p = command;
+
+        while (*p != '\0' && argc_count < MAX_ARGS - 1) {
+            while ((*p == ' ' || *p == '\t') && !in_quotes) {
+                p++;
+            }
+            if (*p == '\0')
+                break;
+
+            args[argc_count++] = p;
+            char *write = p;
+
+            while (*p != '\0' && (in_quotes || (*p != ' ' && *p != '\t'))) {
+                if (*p == '\'') {
+                    in_quotes = !in_quotes;
+                } else {
+                    *write++ = *p;
+                }
+                p++;
+            }
+
+            if (*p != '\0')
+                p++;
+            *write = '\0';
+        }
+        args[argc_count] = NULL;
+
+        // Check for unclosed single quote
+        if (in_quotes) {
+            printf("Syntax error: unclosed single quote\n");
+            continue;
+        }
 
         // skip empty lines and reprompt
         if (args[0] == NULL)
