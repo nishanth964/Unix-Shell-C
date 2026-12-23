@@ -44,9 +44,15 @@ int main(int argc, char *argv[]) {
             args[arg_count++] = p;
             char *write = p;
 
-            while (*p != '\0' &&
-                   (in_single || in_double || (*p != ' ' && *p != '\t'))) {
-                if (*p == '\'' && !in_double) {
+            while (*p != '\0' && (in_single || in_double || (*p != ' ' && *p != '\t'))) {
+                if (*p == '\\' && !in_single && !in_double) {
+                    p++; 
+                    if (*p != '\0') {
+                        *write++ = *p; 
+                    } else {
+                        break;
+                    }
+                } else if (*p == '\'' && !in_double) {
                     in_single = !in_single;
                 } else if (*p == '"' && !in_single) {
                     in_double = !in_double;
