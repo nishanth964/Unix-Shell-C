@@ -29,40 +29,41 @@ int main(int argc, char *argv[]) {
 
         char *args[MAX_ARGS];
         int arg_count = 0;
-        int in_quotes = 0;
-        char *p = command; 
+        int in_single = 0;
+        int in_double = 0;
+        char *p = command;
 
         while (*p != '\0' && arg_count < MAX_ARGS - 1) {
-        
-            while ((*p == ' ' || *p == '\t') && !in_quotes) {
+            
+            while ((*p == ' ' || *p == '\t') && !in_single && !in_double) {
                 p++;
             }
             if (*p == '\0')
                 break;
 
             args[arg_count++] = p;
-            char *write = p; 
+            char *write = p;
 
-            while (*p != '\0' && (in_quotes || (*p != ' ' && *p != '\t'))) {
-                if (*p == '\'') {
-                    in_quotes =
-                        !in_quotes; 
+            while (*p != '\0' &&
+                   (in_single || in_double || (*p != ' ' && *p != '\t'))) {
+                if (*p == '\'' && !in_double) {
+                    in_single = !in_single;
+                } else if (*p == '"' && !in_single) {
+                    in_double = !in_double;
                 } else {
-                    *write++ = *p; 
+                    *write++ = *p;
                 }
                 p++;
             }
 
-            // null-terminating
             if (*p != '\0')
                 p++;
             *write = '\0';
         }
         args[arg_count] = NULL;
 
-        // Guard against unclosed quotes like
-        if (in_quotes) {
-            printf("Syntax error: unclosed single quote\n");
+        if (in_single || in_double) {
+            printf("Syntax error: unclosed quote\n");
             continue;
         }
 
