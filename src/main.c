@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 // header files
@@ -19,7 +20,7 @@ int main(int argc, char *argv[]) {
     for (;;) {
         printf("$ ");
 
-        // Captures the user's command in the "input" variable
+        // Captures the user's command in the "command" variable
         char command[INPUT_SIZE];
         if (fgets(command, INPUT_SIZE, stdin) == NULL)
             break;
@@ -27,27 +28,34 @@ int main(int argc, char *argv[]) {
         // Remove trailing newline
         command[strcspn(command, "\n")] = '\0';
 
-        // --- Parser: single quotes, double quotes, and backslashes ---
-        // ---> should make a sense of this in future
-        // for now using parser as a blackbox
+        // Parser
         char *args[MAX_ARGS];
         int arg_count = 0;
-        int in_single = 0;
-        int in_double = 0;
+        bool in_single = false;
+        bool in_double = false;
         char *p = command;
 
+        // prevent the parser from reading beyond the input string
+        // prevent writing beyond the args array
         while (*p != '\0' && arg_count < MAX_ARGS - 1) {
+
+            // skip when p pointing to spaces or tabs and when in quotes
             while ((*p == ' ' || *p == '\t') && !in_single && !in_double) {
                 p++;
             }
             if (*p == '\0')
                 break;
 
+            // store p in args array (string)
             args[arg_count++] = p;
             char *write = p;
 
+            // Keep reading characters until a space or tab is found outside
+            // quotes or the end of the input is reached
             while (*p != '\0' &&
                    (in_single || in_double || (*p != ' ' && *p != '\t'))) {
+
+                // skip backslash outside quotes
                 if (*p == '\\' && !in_single && !in_double) {
                     p++;
                     if (*p != '\0') {
@@ -55,6 +63,8 @@ int main(int argc, char *argv[]) {
                     } else {
                         break;
                     }
+
+                    // handle backslashes inside double quotes
                 } else if (*p == '\\' && in_double &&
                            (*(p + 1) == '"' || *(p + 1) == '\\')) {
                     p++;
