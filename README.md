@@ -26,37 +26,35 @@ The goal is to understand how a shell works internally by building its core func
 
 ## Architecture
 
-The shell processes user commands through the following components:
+The shell processes user commands through a modular execution pipeline:
 
-                 ┌──────────────────┐
-                 │    User Input    │
-                 └────────┬─────────┘
-                          │
-                          ▼
-                 ┌──────────────────┐
-                 │   Command Parser │
-                 └────────┬─────────┘
-                          │
-                 ┌────────┴─────────┐
-                 │                  │
-                 ▼                  ▼
-        ┌────────────────┐  ┌──────────────────┐
-        │ Built-in       │  │ External Command │
-        │ Commands       │  │ Executor         │
-        └────────────────┘  └────────┬─────────┘
-                 │                  │
-                 │                  ▼
-                 │          ┌──────────────────┐
-                 │          │ Process          │
-                 │          │ Management       │
-                 │          └────────┬─────────┘
-                 │                   │
-                 └─────────┬─────────┘
-                           │
-                           ▼
-                 ┌──────────────────┐
-                 │      Output      │
-                 └──────────────────┘
+```mermaid
+flowchart TB
+    A(["⌨️ User Input"]) --> B["Command Parser"]
+
+    B --> C{"Command Type"}
+
+    C -->|"Built-in"| D["Built-in Executor"]
+    C -->|"External"| E["Executable Lookup"]
+
+    E --> F["Process Management"]
+    F --> G["External Command Execution"]
+
+    D --> H["I/O Handling"]
+    G --> H
+
+    H --> I(["Terminal / Output File"])
+
+    style A fill:#2563eb,color:#fff,stroke:#2563eb
+    style B fill:#334155,color:#fff,stroke:#64748b
+    style C fill:#7c3aed,color:#fff,stroke:#7c3aed
+    style D fill:#047857,color:#fff,stroke:#047857
+    style E fill:#334155,color:#fff,stroke:#64748b
+    style F fill:#334155,color:#fff,stroke:#64748b
+    style G fill:#047857,color:#fff,stroke:#047857
+    style H fill:#b45309,color:#fff,stroke:#b45309
+    style I fill:#2563eb,color:#fff,stroke:#2563eb
+```
 
 ## Development Progress
 
