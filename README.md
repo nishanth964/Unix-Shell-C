@@ -2,7 +2,19 @@
 
 A Unix-style command-line shell implemented from scratch in C.
 
-This project explores the fundamentals of Unix systems programming, including command parsing, process management, executable lookup, file descriptors, and I/O redirection.
+This project explores the fundamentals of Unix systems programming, including:
+
+- Command Parsing
+- Process Management
+- Executable Lookup
+- File Descriptors
+- I/O Redirection
+- Command Completion
+- Programmable Completion
+- Background Jobs
+- Pipelines
+- Parameter Expansion
+- History and History Persistence
 
 The goal is to understand how a shell works internally by building its core functionality from the ground up.
 
@@ -70,18 +82,19 @@ The shell processes user commands through the following components:
 
 ### In Progress
 
-- [ ] Standard output redirection (`>`).
-- [ ] Explicit standard output redirection (`1>`).
-- [ ] File creation and truncation during redirection.
+- [ ] The `>` Operator
+- [ ] The `2>` Operator
+- [ ] The `>>` Operator
+- [ ] The `2>>` Operator
 
 ### Upcoming
 
-- [ ] Standard input redirection (`<`).
-- [ ] Standard error redirection (`2>`).
-- [ ] Output redirection append mode (`>>`).
-- [ ] Pipes (`|`).
-- [ ] Multiple command pipelines.
-- [ ] Further shell functionality.
+- [ ] Command Completion
+- [ ] Filename Completion
+- [ ] Programmable Completion
+- [ ] Background Jobs
+- [ ] Parameter Expansion
+- [ ] History and History Persistence
 
 ---
 
@@ -123,9 +136,7 @@ cd Unix-Shell-C
 
 ### Compile
 
-```bash
-gcc src/main.c src/builtins.c src/external_executor.c -o shell
-```
+Compile using the C compiler of your choice.
 
 ### Run
 
@@ -155,12 +166,6 @@ This project provides hands-on experience with:
 - **Executable Lookup:** Locating programs through environment variables.
 - **I/O Redirection:** Changing where processes receive input and send output.
 - **Pipes:** Connecting the output of one process to the input of another.
-
-## References
-
-- [POSIX System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/)
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
-- [Linux man-pages](https://man7.org/linux/man-pages/)
 
 ---
 
