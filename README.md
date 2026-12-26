@@ -28,7 +28,6 @@ The goal is to understand how a shell works internally by building its core func
 
 The shell processes user commands through the following components:
 
-```text
                  ┌──────────────────┐
                  │    User Input    │
                  └────────┬─────────┘
@@ -58,7 +57,6 @@ The shell processes user commands through the following components:
                  ┌──────────────────┐
                  │      Output      │
                  └──────────────────┘
-```
 
 ## Development Progress
 
