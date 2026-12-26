@@ -1,71 +1,89 @@
 # Unix-Shell-C
 
-A Unix-style command-line shell built from scratch in C, designed to explore the fundamentals of operating systems, process management, command parsing, and Unix system calls.
+A Unix-style command-line shell implemented from scratch in C.
 
-The project focuses on understanding how a shell works internally — from interpreting user input to executing programs and managing processes.
+This project explores the fundamentals of Unix systems programming, including command parsing, process management, executable lookup, file descriptors, and I/O redirection.
 
-**Status:** 🚧 In Development
+The goal is to understand how a shell works internally by building its core functionality from the ground up.
+
+**Language:** C  
+**Platform:** macOS / Linux  
+**Status:** Actively Developed
+
+---
 
 ## Architecture
 
-The shell follows a simple execution pipeline:
+The shell processes user commands through the following components:
 
-```mermaid
-flowchart TD
-    A["User Input"] --> B["Input Reader"]
-    B --> C["Command Parser"]
-    C --> D{"Built-in or External?"}
-    D -->|Built-in| E["Built-in Executor"]
-    D -->|External| F["Executable Lookup"]
-    F --> G["Process Creation"]
-    G --> H["Program Execution"]
-    E --> I["Output"]
-    H --> I
-    I --> J["Next Command"]
-    J --> B
-
-    style A fill:#2563eb,color:#fff
-    style C fill:#7c3aed,color:#fff
-    style E fill:#15803d,color:#fff
-    style H fill:#15803d,color:#fff
+```text
+                 ┌──────────────────┐
+                 │    User Input    │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │   Command Parser │
+                 └────────┬─────────┘
+                          │
+                 ┌────────┴─────────┐
+                 │                  │
+                 ▼                  ▼
+        ┌────────────────┐  ┌──────────────────┐
+        │ Built-in       │  │ External Command │
+        │ Commands       │  │ Executor         │
+        └────────────────┘  └────────┬─────────┘
+                 │                  │
+                 │                  ▼
+                 │          ┌──────────────────┐
+                 │          │ Process          │
+                 │          │ Management       │
+                 │          └────────┬─────────┘
+                 │                   │
+                 └─────────┬─────────┘
+                           │
+                           ▼
+                 ┌──────────────────┐
+                 │      Output      │
+                 └──────────────────┘
 ```
 
-## Features
+## Development Progress
 
-### Implemented
+### Completed
 
-- **Command Parsing**
-  - Tokenization of command-line input.
-  - Single-quoted strings.
-  - Double-quoted strings.
-  - Adjacent quoted and unquoted argument concatenation.
-  - Handling of whitespace within quoted strings.
-
-- **Built-in Commands**
-  - `echo` – Print text to standard output.
-  - `cd` – Change the current working directory.
-  - `pwd` – Display the current working directory.
-  - `type` – Identify command types.
-  - `exit` – Exit the shell.
-
-- **External Command Execution**
-  - Executable lookup using the system's PATH.
-  - Process creation and management.
-  - Execution of external programs.
+- [x] Interactive command-line shell.
+- [x] Command input and parsing.
+- [x] Single-quoted strings.
+- [x] Double-quoted strings.
+- [x] Adjacent quoted and unquoted argument concatenation.
+- [x] Handling whitespace within quoted strings.
+- [x] Built-in commands:
+  - `echo`
+  - `cd`
+  - `pwd`
+  - `type`
+  - `exit`
+- [x] External command execution.
+- [x] Executable lookup using the `PATH` environment variable.
+- [x] Process creation and management.
 
 ### In Progress
 
-- **I/O Redirection**
-  - Standard output redirection (`>`).
-  - Explicit standard output redirection (`1>`).
-  - File creation and truncation.
+- [ ] Standard output redirection (`>`).
+- [ ] Explicit standard output redirection (`1>`).
+- [ ] File creation and truncation during redirection.
 
-### Planned
+### Upcoming
 
-- Input redirection (`<`).
-- Standard error redirection (`2>`).
-- Pipes (`|`).
-- Additional shell functionality.
+- [ ] Standard input redirection (`<`).
+- [ ] Standard error redirection (`2>`).
+- [ ] Output redirection append mode (`>>`).
+- [ ] Pipes (`|`).
+- [ ] Multiple command pipelines.
+- [ ] Further shell functionality.
+
+---
 
 ## Project Structure
 
@@ -82,47 +100,40 @@ Unix-Shell-C/
 └── LICENSE
 ```
 
-| File | Responsibility |
+| File | Description |
 |---|---|
 | `main.c` | Main shell loop and command parsing |
 | `builtins.c` | Implementation of built-in commands |
-| `external_executor.c` | External executable handling and process execution |
+| `external_executor.c` | External command execution and process management |
 
-## Requirements
+## Getting Started
 
-- GCC or another C compiler.
-- Unix-like operating system (macOS or Linux).
-- Git.
+### Requirements
 
-## Build
+- GCC or Clang
+- macOS or Linux
+- Git
 
-Clone the repository:
+### Clone the Repository
 
 ```bash
 git clone https://github.com/nishanth964/Unix-Shell-C.git
-```
-
-Navigate into the project:
-
-```bash
 cd Unix-Shell-C
 ```
 
-Compile:
+### Compile
 
 ```bash
 gcc src/main.c src/builtins.c src/external_executor.c -o shell
 ```
 
-## Run
-
-Start the shell:
+### Run
 
 ```bash
 ./shell
 ```
 
-Example commands:
+### Example Usage
 
 ```bash
 $ pwd
@@ -133,23 +144,24 @@ $ ls
 $ exit
 ```
 
-## Learning Objectives
+## Concepts Explored
 
-This project is an exploration of low-level systems programming concepts, including:
+This project provides hands-on experience with:
 
-- How command-line shells parse and interpret user input.
-- How processes are created and managed using Unix system calls.
-- How programs are located and executed.
-- How file descriptors and standard I/O streams work.
-- How shell features such as redirection and pipes are implemented.
-- How C interacts with the operating system.
+- **Command Parsing:** Tokenization, quoting, and argument handling.
+- **Process Management:** Process creation, execution, and synchronization.
+- **System Calls:** Working with Unix system interfaces.
+- **File Descriptors:** Understanding standard input, output, and error streams.
+- **Executable Lookup:** Locating programs through environment variables.
+- **I/O Redirection:** Changing where processes receive input and send output.
+- **Pipes:** Connecting the output of one process to the input of another.
 
 ## References
 
-- [POSIX System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/functions/contents.html)
+- [POSIX System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/)
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
 - [Linux man-pages](https://man7.org/linux/man-pages/)
 
 ---
 
-**Built as a hands-on systems programming project in C.**
+*Built from scratch in C as an ongoing exploration of Unix systems programming.*
