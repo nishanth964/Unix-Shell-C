@@ -24,7 +24,7 @@ The goal is to understand how a shell works internally by building its core func
 
 ---
 
-## Architecture
+## Architecture (to update)
 
 The shell processes user commands through a modular execution pipeline:
 
@@ -56,7 +56,7 @@ flowchart TB
     style I fill:#2563eb,color:#fff,stroke:#2563eb
 ```
 
-## Development Progress
+## Development Progress (to update)
 
 ### Completed
 
@@ -94,7 +94,7 @@ flowchart TB
 
 ---
 
-## Project Structure
+## Project Structure (to update)
 
 ```text
 Unix-Shell-C/
